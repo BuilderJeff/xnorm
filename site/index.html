@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>xnorm: excess volatility by market lifetime, Polymarket sample</title>
+<meta name="description" content="x_norm by market lifetime for a small sample of resolved Polymarket markets, computed with the xnorm Python package.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>x_norm by market lifetime in a small Polymarket sample</h1>
+  <p class="lede">Computed with the <code>xnorm</code> Python package. Code, data and method are in the repository.</p>
+
+  <div class="note">
+    <p>These are results from a sample of <span id="nmarkets">several hundred</span> resolved Polymarket markets, drawn as of <span id="asof">the date shown in the data</span> and computed by this package. They are not the paper's results. The paper, <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7705802">Excess Volatility in Prediction Markets: Evidence from Polymarket and Kalshi</a> (Adrian, C. Camerer, C. Camerer, 2026), covers 2.6 million markets on Polymarket and Kalshi. A few hundred markets split into six lifetime groups is a small sample, and the intervals below are wide for that reason.</p>
+  </div>
+
+  <h2>What is plotted</h2>
+  <p>x_norm is the total squared price movement of a set of markets divided by the total uncertainty those markets resolved. A value of 1 is what a martingale (a price that is an unbiased forecast) gives on average. Bars show each group's value relative to 1 on a log scale, and the whiskers are 95% bootstrap intervals that resample markets. Groups are the market's scheduled lifetime, listed start to listed end.</p>
+
+  <figure id="chart"></figure>
+  <figcaption>Hourly prices are used for the four shorter groups. For markets listed more than about three months ago the API no longer serves hourly history, so the two longest groups use 3-hour prices, which it keeps permanently. The hourly pool held no 30d-90d markets in this draw. Hourly and 3-hourly values are not directly comparable, since x_norm depends on the sampling interval. The hourly under-1h group has only 19 markets, all that the scan found.</figcaption>
+
+  <p>In this sample the two 3-hour groups sit well above 1, with intervals that exclude 1. The hourly 1h-1d and under-1h groups have intervals that exclude 1 by a small margin, and the hourly 1d-7d and 7d-30d intervals include 1. With 60 markets per group, differences between neighboring groups are within the intervals.</p>
+
+  <h2>Table</h2>
+  <table id="results">
+    <thead><tr><th>prices</th><th>lifetime</th><th>markets</th><th>changes</th><th>x_norm</th><th>95% CI</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p><span id="nboot">2000</span> bootstrap draws per group, resampling markets with replacement.</p>
+
+  <h2>Limits of this sample</h2>
+  <p>Markets are stratified by lifetime and capped per group, so the pooled number across groups would depend on the quotas and is not reported. Only markets with at least 1,000 USD of volume were considered. Crypto markets are removed with a keyword filter on the question text, which is rougher than the paper's exclusion. Prices come from Polymarket's price-history endpoint at hourly or 3-hour buckets, and the endpoint does not say how a bucket price is formed. The sample says nothing about Kalshi.</p>
+
+  <footer>
+    <p>Source: <a href="https://github.com/BuilderJeff/xnorm">github.com/BuilderJeff/xnorm</a>. MIT license. Copyright 2026 Jeffrey Adrian.</p>
+  </footer>
+</main>
+<script src="results.js"></script>
+<script src="chart.js"></script>
+</body>
+</html>
