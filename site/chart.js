@@ -6,7 +6,7 @@
   var rows = data.rows;
   var buckets = ["<1h", "1h-1d", "1d-7d", "7d-30d", "30d-90d", ">=90d"];
   var pools = ["hourly", "3-hourly"];
-  var color = { "hourly": "#3b5b7a", "3-hourly": "#b0793a" };
+  var color = { "hourly": "#2b4c9b", "3-hourly": "#c0392b" };
 
   function el(name, attrs, text) {
     var node = document.createElementNS(NS, name);
@@ -42,9 +42,9 @@
     svg.appendChild(el("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end", "class": "muted" }, String(v)));
   }
   svg.appendChild(el("line", { x1: L, x2: W - R, y1: y(1), y2: y(1),
-    stroke: "#8a2d2d", "stroke-width": 1.5, "stroke-dasharray": "5 4" }));
-  svg.appendChild(el("text", { x: L + 4, y: y(1) + 14, fill: "#8a2d2d",
-    style: "fill:#8a2d2d" }, "martingale benchmark = 1"));
+    stroke: "#6b707b", "stroke-width": 1.5, "stroke-dasharray": "5 4" }));
+  svg.appendChild(el("text", { x: L + 4, y: y(1) + 14, fill: "#6b707b",
+    style: "fill:#6b707b" }, "martingale benchmark = 1"));
 
   var slot = plotW / buckets.length;
   var barW = Math.min(34, slot / 2 - 6);
@@ -60,9 +60,9 @@
       svg.appendChild(el("rect", { x: x, width: barW, y: Math.min(base, yv),
         height: Math.max(1, Math.abs(base - yv)), fill: color[r.pool], opacity: 0.88 }));
       var mid = x + barW / 2;
-      svg.appendChild(el("line", { x1: mid, x2: mid, y1: y(r.ci_low), y2: y(r.ci_high), stroke: "#1d1d1b", "stroke-width": 1.4 }));
+      svg.appendChild(el("line", { x1: mid, x2: mid, y1: y(r.ci_low), y2: y(r.ci_high), stroke: "#16181d", "stroke-width": 1.4 }));
       [r.ci_low, r.ci_high].forEach(function (c) {
-        svg.appendChild(el("line", { x1: mid - 4, x2: mid + 4, y1: y(c), y2: y(c), stroke: "#1d1d1b", "stroke-width": 1.4 }));
+        svg.appendChild(el("line", { x1: mid - 4, x2: mid + 4, y1: y(c), y2: y(c), stroke: "#16181d", "stroke-width": 1.4 }));
       });
       svg.appendChild(el("text", { x: mid, y: y(r.ci_high) - 5, "text-anchor": "middle" }, r.x_norm.toFixed(2)));
       svg.appendChild(el("text", { x: mid, y: H - B + 33, "text-anchor": "middle", "class": "muted" }, "n=" + r.markets));
