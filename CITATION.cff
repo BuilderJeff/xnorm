@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper it implements."
+title: "xnorm"
+type: software
+authors:
+  - family-names: Adrian
+    given-names: Jeffrey
+license: MIT
+preferred-citation:
+  type: article
+  title: "Excess Volatility in Prediction Markets: Evidence from Polymarket and Kalshi"
+  authors:
+    - family-names: Adrian
+      given-names: Jeffrey
+    - family-names: Camerer
+      given-names: Conor
+    - family-names: Camerer
+      given-names: Colin
+  year: 2026
+  month: 11
+  journal: "SSRN Electronic Journal"
+  url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7705802"
